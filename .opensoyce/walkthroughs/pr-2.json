@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "title": "feat: add buildGreeting/shout utility (external Action proof)",
+    "subtitle": "",
+    "filesChanged": 4,
+    "linesAdded": 42,
+    "linesRemoved": 0,
+    "tags": [
+      "phase0-m2"
+    ],
+    "provenance": {
+      "generator": "phase0",
+      "version": "0.1.0-m1",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "generatedAt": "2026-08-11T04:02:49.665Z"
+    }
+  },
+  "overview": {
+    "lead": "This change introduces three new utilities and a workflow marker: greeting and farewell generation functions that validate input and may throw errors, a local-state counter utility, and a non-operational marker file.",
+    "bullets": [
+      {
+        "title": "Greeting and shout utilities in src/greeting.mjs",
+        "body": "Adds buildGreeting, which enforces name validation (throwing on bad input), and shout, which uppercases stringified input and adds exclamation marks. Both return strings and have no global side effects."
+      },
+      {
+        "title": "Farewell utility in src/farewell.mjs",
+        "body": "Adds buildFarewell, returning a personalized goodbye message if passed a non-empty string; otherwise, it throws. This affects callers that might supply invalid inputs."
+      },
+      {
+        "title": "makeCounter utility in src/counter.mjs",
+        "body": "Adds makeCounter, returning an object with next, reset, and value methods all manipulating internal state. No external dependencies or effects are present."
+      },
+      {
+        "title": "Procedural marker file in docs/re-enter-proof-marker.md",
+        "body": "Introduces a file containing only a PR pipeline message; it does not impact code, runtime, or documentation."
+      }
+    ],
+    "callouts": [
+      {
+        "title": "Input validation enforcement",
+        "body": "Both buildGreeting and buildFarewell now strictly reject invalid names by throwing exceptions. This obligates downstream usage to ensure valid input or implement error handling."
+      },
+      {
+        "title": "No cross-file dependencies introduced",
+        "body": "Each utility is self-contained; no new imports, exports, or code paths connect these files, limiting potential impact to their direct consumers."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "Cluster A · Add positive greeting utility and doc marker",
+      "files": [
+        {
+          "path": "docs/re-enter-proof-marker.md",
+          "risk": "lo",
+          "riskLabel": "marker file could be mistaken for code/doc",
+          "why": "Pure marker file for PR/proof workflow; not code, not live doc.",
+          "what": "This file is newly added and contains only a head-advance marker message. It is not source code, contains no logic, and cannot affect runtime. There is minimal risk of operational impact, though the file could be misinterpreted as code or actionable documentation if not closely read.",
+          "beforeType": "gone",
+          "before": [
+            "// no equivalent -- this concept did not exist"
+          ],
+          "after": [
+            {
+              "t": "add",
+              "c": "R1.5-RE-ENTER-LIVE-JOURNEY-PROOF-0 head-advance marker.",
+              "mk": 1
+            },
+            {
+              "t": "add",
+              "c": ""
+            },
+            {
+              "t": "add",
+              "c": "This file exists only to move PR #2 to a new exact head for the re-entry"
+            },
+            {
+              "t": "add",
+              "c": "journey proof. It changes no behavior and is not source code."
+            }
+          ],
+          "annos": [
+            {
+              "text": "This marker introduces no live logic or content, serving only as a procedural marker for PR tracking and journey proof purposes."
+            }
+          ]
+        },
+        {
+          "path": "src/greeting.mjs",
+          "risk": "med",
+          "riskLabel": "New utility functions introduce minimal risk; behavior is explicit and guarded.",
+          "why": "This file adds new greeting utility functions for use and demonstration in the WIRE-0 PR walkthrough.",
+          "what": "The change introduces two utility functions: buildGreeting, which constructs a greeting from a string name and throws if the argument is not a non-empty string, and shout, which uppercases any input and adds exclamation marks. buildGreeting enforces input validation to avoid undefined output, and both functions return uninfluenced strings; thus, side effects are confined and usage is predictable.",
+          "beforeType": "gone",
+          "before": [
+            "// no equivalent -- this concept did not exist"
+          ],
+          "after": [
+            "// Small utility used by the WIRE-0 external-Action proof PR.",
+            "// Deliberately real code (not a docs-only change) so the pr-walkthrough",
+            "// pipeline has an actual diff to parse, cluster, and risk-assess.",
+            "",
+            "export function buildGreeting(name) {",
+            "  if (typeof name !== 'string' || !name.trim()) {",
+            "    throw new Error('buildGreeting: name must be a non-empty string');",
+            "  }",
+            "  return `Hello, ${name.trim()}! This walkthrough was generated by the public opensoyce-pr-walkthrough-action.`;",
+            "}",
+            "",
+            "export function shout(text) {",
+            "  return String(text).toUpperCase() + '!!!';",
+            "}"
+          ],
+          "annos": [
+            {
+              "text": "Adds new greeting utility functions. buildGreeting enforces input validation and returns a fixed string format. shout coerces any input to string, applies .toUpperCase(), and appends exclamation marks. No prior implementation existed; addition is isolated, yields new capabilities only if used."
+            }
+          ],
+          "generationNotes": [
+            "generator note: cluster badge raised from \"lo\" to \"med\" to match risk-list item \"Input validation errors now possible in new greeting utilities\" (level=\"med\"), which cites this exact file via entity_refs -- the two severity claims about the same file must agree."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cluster B · Add negative parting utility",
+      "files": [
+        {
+          "path": "src/farewell.mjs",
+          "risk": "med",
+          "riskLabel": "Throws error on invalid name input, explicit validation in new utility",
+          "why": "Introduces a new parting/farewell utility likely to be used for generating personalized farewell strings elsewhere.",
+          "what": "Adds a `buildFarewell` function that validates its `name` argument: the function throws an error if the input is not a non-empty string (checked with `typeof name !== 'string'` and `!name.trim()`). If validation passes, it returns a formatted farewell string. The explicit `throw` ensures that invalid input is not silently accepted. This input validation affects callers: any code depending on this utility must handle (or avoid triggering) thrown errors for invalid inputs.",
+          "beforeType": "gone",
+          "before": [
+            "// no equivalent -- this concept did not exist"
+          ],
+          "after": [
+            "// Second real code change for the two-run diff-pollution exclusion proof",
+            "// (PR #559 / opensoyce@0.2.1). This run's diff must show ONLY this file --",
+            "// the .opensoyce/walkthroughs/pr-2.json committed by earlier runs must be",
+            "// excluded by the CLI's diff-filter, not reviewed as part of this change.",
+            "",
+            "export function buildFarewell(name) {",
+            "  if (typeof name !== 'string' || !name.trim()) {",
+            "    throw new Error('buildFarewell: name must be a non-empty string');",
+            "  }",
+            "  return `Goodbye, ${name.trim()}! Thanks for testing the diff-pollution fix.`;",
+            "}"
+          ],
+          "annos": [
+            {
+              "text": "The new `buildFarewell` function checks that its `name` argument is a non-empty string, throwing an error on any invalid input. This guards against unintended or empty farewell messages, but means any caller must either ensure valid inputs or be prepared to handle exceptions if invalid input may be encountered.",
+              "r": "lo"
+            }
+          ],
+          "generationNotes": [
+            "generator note: cluster badge raised from \"lo\" to \"med\" to match risk-list item \"New farewell utility can throw on invalid input\" (level=\"med\"), which cites this exact file via entity_refs -- the two severity claims about the same file must agree."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cluster C · Add counter logic for auxiliary utility",
+      "files": [
+        {
+          "path": "src/counter.mjs",
+          "risk": "lo",
+          "riskLabel": "New self-contained utility, no external side effects",
+          "why": "Provides counter functionality for use in other modules (e.g., greeting or farewell)",
+          "what": "Adds a `makeCounter` function that returns an object encapsulating a `value`, with `next`, `reset`, and `value` methods. This utility is self-contained, mutating an internal `value` variable only, and exposes it in a controlled way. There are no external dependencies or side effects, so the risk is limited to possible future state misuse by consumers.",
+          "beforeType": "gone",
+          "before": [
+            "// no equivalent -- this concept did not exist"
+          ],
+          "after": [
+            "// Third real code change -- run B in the two-run diff-pollution exclusion",
+            "// proof. This run must exclude BOTH the walkthrough committed by the",
+            "// original run and the one committed by run A, showing only real source",
+            "// (greeting.mjs, farewell.mjs, counter.mjs) in its own generated overview.",
+            "",
+            "export function makeCounter(start = 0) {",
+            "  let value = start;",
+            "  return {",
+            "    next: () => (value += 1),",
+            "    reset: () => (value = start),",
+            "    value: () => value,",
+            "  };",
+            "}"
+          ],
+          "annos": [
+            {
+              "text": "Introduces a new exported `makeCounter` function, creating a counter object with `next`, `reset`, and `value` methods. This implementation manages its own internal state and does not interact with external resources, minimizing the scope for unintended consequences."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "level": "lo",
+      "title": "Marker file cannot affect runtime or data",
+      "where": "docs/re-enter-proof-marker.md",
+      "what": "The newly added docs/re-enter-proof-marker.md is a marker text file containing only a procedural message for PR workflow tracking; it introduces no source or configuration code, and therefore cannot influence runtime behavior or data. The only operational risk is misinterpretation by reviewers or tools if the file is read as documentation or code.",
+      "entity_refs": [
+        "file:docs/re-enter-proof-marker.md"
+      ]
+    },
+    {
+      "level": "med",
+      "title": "Input validation errors now possible in new greeting utilities",
+      "where": "src/greeting.mjs",
+      "what": "The new buildGreeting function in src/greeting.mjs will throw an error if its name parameter is missing, not a string, or empty after trimming. This enforces stricter input handling but means any call site passing invalid arguments will now cause exceptions rather than silent or undefined output. The shout function accepts any input, forcibly stringifies and uppercases it, and always produces a string with exclamation marks, but no known call sites are required to consume the output in a particular way, so its impact is confined to future usage.",
+      "entity_refs": [
+        "file:src/greeting.mjs"
+      ]
+    },
+    {
+      "level": "med",
+      "title": "New farewell utility can throw on invalid input",
+      "where": "src/farewell.mjs",
+      "what": "The new buildFarewell function checks that the name parameter is a non-empty string and throws an error otherwise. Any caller passing invalid arguments will receive an exception instead of a fallback string or undefined result. This propagates a need for explicit caller input validation or error handling wherever buildFarewell is invoked.",
+      "entity_refs": [
+        "file:src/farewell.mjs"
+      ]
+    },
+    {
+      "level": "lo",
+      "title": "Counter internal state cannot leak but may be misused by consumers",
+      "where": "src/counter.mjs",
+      "what": "The makeCounter function introduces local state via closure and exposes increment, reset, and value access. Its implementation does not interact with external resources, limiting its effects to consumers who might rely on or inadvertently share counters. Incorrect use by consumers could produce logical errors, but there are no cross-module or external impacts from the code as written.",
+      "entity_refs": [
+        "file:src/counter.mjs"
+      ]
+    }
+  ],
+  "archMap": {
+    "reading": [
+      "Before this PR, none of the src/greeting.mjs, src/farewell.mjs, or src/counter.mjs utility files existed, and there was no marker file in the docs directory. The architecture consisted only of potential higher-level or external consumers interfacing with the system.",
+      "After this PR, three new utility modules are introduced: src/greeting.mjs (providing buildGreeting and shout with input validation and stringification logic), src/farewell.mjs (providing buildFarewell with input validation), and src/counter.mjs (with a makeCounter generator for increment, reset, and value readout). All three are in the UTILITY LAYER. A new marker file, docs/re-enter-proof-marker.md, is also present in the DOCS LAYER, intended as a PR workflow marker rather than code.",
+      "The edges in the after state show prospective use by external or higher-level modules: any future consumer pulling from these new files will have to consider the input validation and error-throwing logic now present. The counter module exposes state only via its returned object, and no edge denotes external leakage. The marker file stands isolated, with no data or call relationship to runtime modules."
+    ],
+    "before": {
+      "swimlanes": [
+        "DOCS LAYER",
+        "UTILITY LAYER",
+        "EXTERNAL"
+      ],
+      "nodes": [
+        {
+          "id": "external-consumer-bf",
+          "lane": 2,
+          "label": "Potential Consumer",
+          "sub": "Possible future importer or caller",
+          "type": "ctx"
+        }
+      ],
+      "edges": []
+    },
+    "after": {
+      "swimlanes": [
+        "DOCS LAYER",
+        "UTILITY LAYER",
+        "EXTERNAL"
+      ],
+      "nodes": [
+        {
+          "id": "marker",
+          "lane": 0,
+          "label": "docs/re-enter-proof-marker.md",
+          "sub": "PR workflow/proof marker file",
+          "type": "new",
+          "entity_key": "file:docs/re-enter-proof-marker.md"
+        },
+        {
+          "id": "greeting",
+          "lane": 1,
+          "label": "src/greeting.mjs",
+          "sub": "Adds buildGreeting and shout utilities with validation",
+          "type": "new",
+          "entity_key": "file:src/greeting.mjs"
+        },
+        {
+          "id": "farewell",
+          "lane": 1,
+          "label": "src/farewell.mjs",
+          "sub": "Adds buildFarewell utility with validation",
+          "type": "new",
+          "entity_key": "file:src/farewell.mjs"
+        },
+        {
+          "id": "counter",
+          "lane": 1,
+          "label": "src/counter.mjs",
+          "sub": "Adds makeCounter for local stateful counting",
+          "type": "new",
+          "entity_key": "file:src/counter.mjs"
+        },
+        {
+          "id": "external-consumer-af",
+          "lane": 2,
+          "label": "Potential Consumer",
+          "sub": "Possible future importer or caller",
+          "type": "ctx"
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge1",
+          "from": "external-consumer-af",
+          "to": "greeting",
+          "label": "imports and invokes buildGreeting/shout",
+          "style": "pull",
+          "refs": [
+            "file:src/greeting.mjs",
+            "risk-1",
+            "cluster-A"
+          ],
+          "claim": "Any consumer of greeting utilities must now accommodate strict input validation and possible exceptions as described in risk-1."
+        },
+        {
+          "id": "edge2",
+          "from": "external-consumer-af",
+          "to": "farewell",
+          "label": "imports and invokes buildFarewell",
+          "style": "pull",
+          "refs": [
+            "file:src/farewell.mjs",
+            "risk-2",
+            "cluster-B"
+          ],
+          "claim": "Consumers are required to handle buildFarewell's input constraints and exception throwing, as indicated by risk-2."
+        },
+        {
+          "id": "edge3",
+          "from": "external-consumer-af",
+          "to": "counter",
+          "label": "imports and interacts with makeCounter",
+          "style": "pull",
+          "refs": [
+            "file:src/counter.mjs",
+            "risk-3",
+            "cluster-C"
+          ],
+          "claim": "Interaction with makeCounter occurs only through exposed closure state, and there is no external side effect or leakage risk as per risk-3."
+        }
+      ]
+    }
+  },
+  "smokeTest": [],
+  "summary": "This PR adds three new source files: src/greeting.mjs with input-validating greeting and string-formatting functions, src/farewell.mjs with an input-validating farewell generator, and src/counter.mjs with an internal-state counter utility. It also introduces docs/re-enter-proof-marker.md, a workflow marker with no runtime effect. The main risks stem from the new greeting and farewell functions' input validation, which can throw errors if improperly called, requiring future callers to supply valid parameters or handle exceptions.",
+  "footer": "phase0 M2-generate -- 4 file(s), +42/-0 (real, parsed from the diff)"
+}
