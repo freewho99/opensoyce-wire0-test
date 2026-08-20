@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "R1.5 AT re-entry fixture (disposable — never merge)",
+    "subtitle": "",
+    "filesChanged": 1,
+    "linesAdded": 3,
+    "linesRemoved": 0,
+    "tags": [
+      "phase0-m2"
+    ],
+    "provenance": {
+      "generator": "phase0",
+      "version": "0.1.0-m1",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "generatedAt": "2026-08-20T20:49:41.977Z"
+    }
+  },
+  "overview": {
+    "lead": "This change adds r15-at-reentry-fixture.md, a markdown file documenting the R1.5 AT re-entry fixture, affecting only project documentation without touching code or dependencies.",
+    "bullets": [
+      {
+        "title": "Documentation Addition",
+        "body": "A new file, r15-at-reentry-fixture.md, provides a heading and state marker for the R1.5 AT re-entry fixture."
+      },
+      {
+        "title": "No Executable Code Modified",
+        "body": "The update is strictly non-executable and introduces no changes to application logic, interfaces, or dependencies."
+      }
+    ],
+    "callouts": [
+      {
+        "title": "Operational Impact",
+        "body": "This modification is informational only, designed for reference or record-keeping, and does not alter runtime behavior."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "name": "Cluster A · Add R1.5 AT re-entry fixture description",
+      "files": [
+        {
+          "path": "r15-at-reentry-fixture.md",
+          "risk": "lo",
+          "riskLabel": "Documentation addition only",
+          "why": "A new markdown file is added to document the R1.5 AT re-entry fixture.",
+          "what": "This change introduces r15-at-reentry-fixture.md, containing a heading, a blank line, and a state declaration. No code is executed: this file solely provides new documentation. There are no interactions with application logic or dependency changes.",
+          "beforeType": "gone",
+          "before": [
+            "// no equivalent -- this concept did not exist"
+          ],
+          "after": [
+            {
+              "t": "add",
+              "c": "# R1.5 AT re-entry fixture",
+              "mk": 1
+            },
+            {
+              "t": "add",
+              "c": ""
+            },
+            {
+              "t": "add",
+              "c": "state: A"
+            }
+          ],
+          "annos": [
+            {
+              "text": "A new documentation file is created but does not alter code execution or interfaces, containing only a heading and a state identifier."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "level": "lo",
+      "title": "No code or interface changes; impact limited to documentation",
+      "where": "r15-at-reentry-fixture.md only introduces a new markdown file with purely descriptive content.",
+      "what": "This change adds documentation (r15-at-reentry-fixture.md) without modifying code, interfaces, or dependencies. The only impact is the introduction of a new heading and state declaration for reference purposes; thus, there is no operational or behavioral effect outside of informational updates.",
+      "entity_refs": [
+        "file:r15-at-reentry-fixture.md"
+      ]
+    }
+  ],
+  "archMap": {
+    "reading": [
+      "Before this PR, there was no file or documentation related to the R1.5 AT re-entry fixture present in the project. The diagram shows a single context node for the project repository containing no reference to this specific documentation.",
+      "After the change, a new node representing r15-at-reentry-fixture.md appears within the DOCUMENTATION lane and is structurally connected to the broader REPOSITORY context. This file introduces only descriptive content and does not interact with code or interfaces.",
+      "No code or behavioral relationships are formed or changed. The only relationship visible is a structural one: the project's documentation now includes this disposable specification file, as indicated in risk-0."
+    ],
+    "before": {
+      "swimlanes": [
+        "REPOSITORY",
+        "DOCUMENTATION"
+      ],
+      "nodes": [
+        {
+          "id": "repo",
+          "lane": 0,
+          "label": "Project Root",
+          "sub": "Contains all repository content",
+          "type": "ctx"
+        }
+      ],
+      "edges": []
+    },
+    "after": {
+      "swimlanes": [
+        "REPOSITORY",
+        "DOCUMENTATION"
+      ],
+      "nodes": [
+        {
+          "id": "repo",
+          "lane": 0,
+          "label": "Project Root",
+          "sub": "Contains all repository content",
+          "type": "ctx"
+        },
+        {
+          "id": "reentry-doc",
+          "lane": 1,
+          "label": "r15-at-reentry-fixture.md",
+          "sub": "Describes R1.5 AT re-entry fixture",
+          "type": "new",
+          "entity_key": "file:r15-at-reentry-fixture.md"
+        }
+      ],
+      "edges": [
+        {
+          "id": "structural-link",
+          "from": "repo",
+          "to": "reentry-doc",
+          "label": "contains",
+          "style": "ctx",
+          "refs": [
+            "file:r15-at-reentry-fixture.md",
+            "risk-0",
+            "cluster-A"
+          ],
+          "claim": "The repository now structurally holds documentation for the R1.5 AT re-entry fixture, with no code or interface linkages. This path only affects documentation (risk-0)."
+        }
+      ]
+    }
+  },
+  "smokeTest": [],
+  "summary": "A new markdown file, r15-at-reentry-fixture.md, is introduced to provide documentation for the R1.5 AT re-entry fixture. This addition does not change code execution or application interfaces; the primary effect is the availability of supplementary reference material.",
+  "footer": "phase0 M2-generate -- 1 file(s), +3/-0 (real, parsed from the diff)"
+}
